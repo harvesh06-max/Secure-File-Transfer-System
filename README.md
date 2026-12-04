@@ -168,10 +168,6 @@ Add screenshots of your running application to `screenshots/`, then embed them h
 - Transfer history, progress reporting, and improved error handling.
 - Automated tests and continuous integration.
 
-## License
-
-Choose a license before making the repository public. If you want others to reuse and modify the project, the MIT License is one common option. Add the full license text in a `LICENSE` file.
-
 ---
 
 **Developed as an academic project:** Secure File Transfer System.
