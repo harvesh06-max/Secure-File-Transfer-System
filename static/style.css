@@ -1,0 +1,717 @@
+/* =====================================
+   GLOBAL
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        #eef2f7;
+
+    color:
+        #172033;
+
+}
+
+
+
+/* =====================================
+   PAGE
+   ===================================== */
+
+.page {
+
+    width: 92%;
+
+    max-width: 900px;
+
+    margin:
+        35px auto;
+
+}
+
+
+
+/* =====================================
+   HEADER
+   ===================================== */
+
+.header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+
+    text-align: left;
+
+}
+
+
+.logo {
+
+    font-size: 48px;
+
+}
+
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 36px;
+
+    color:
+        #101828;
+
+}
+
+
+.header p {
+
+    margin:
+        7px 0 0;
+
+    color:
+        #667085;
+
+    font-size: 15px;
+
+}
+
+
+
+/* =====================================
+   CARD
+   ===================================== */
+
+.card {
+
+    background:
+        white;
+
+    border-radius:
+        14px;
+
+    padding:
+        24px;
+
+    margin-bottom:
+        18px;
+
+    box-shadow:
+        0 5px 18px
+        rgba(16, 24, 40, 0.08);
+
+}
+
+
+
+/* =====================================
+   CARD TITLE
+   ===================================== */
+
+.card-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.card-title h2 {
+
+    margin: 0;
+
+    font-size: 19px;
+
+    color:
+        #101828;
+
+}
+
+
+.icon {
+
+    font-size: 21px;
+
+}
+
+
+
+/* =====================================
+   FORM
+   ===================================== */
+
+.field {
+
+    margin-bottom: 18px;
+
+}
+
+
+.field:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.field label,
+.file-label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+}
+
+
+.field input {
+
+    width: 100%;
+
+    padding:
+        12px 14px;
+
+    border:
+        1px solid #d0d5dd;
+
+    border-radius:
+        8px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border 0.2s,
+        box-shadow 0.2s;
+
+}
+
+
+.field input:focus {
+
+    border-color:
+        #2563eb;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.12);
+
+}
+
+
+
+/* =====================================
+   FILE AREA
+   ===================================== */
+
+.file-area {
+
+    margin-bottom:
+        20px;
+
+}
+
+
+input[type="file"] {
+
+    width: 100%;
+
+    padding: 8px;
+
+    border:
+        1px solid #d0d5dd;
+
+    border-radius:
+        8px;
+
+    background:
+        #f9fafb;
+
+}
+
+
+.selected-file {
+
+    margin-top: 10px;
+
+    padding:
+        10px 12px;
+
+    border-radius:
+        8px;
+
+    background:
+        #f2f4f7;
+
+    color:
+        #475467;
+
+    font-size: 14px;
+
+}
+
+
+
+/* =====================================
+   TRANSFER BUTTON
+   ===================================== */
+
+.transfer-button {
+
+    width: 100%;
+
+    padding:
+        14px;
+
+    border: none;
+
+    border-radius:
+        9px;
+
+    background:
+        #2563eb;
+
+    color:
+        white;
+
+    font-size:
+        16px;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.1s;
+
+}
+
+
+.transfer-button:hover {
+
+    background:
+        #1d4ed8;
+
+}
+
+
+.transfer-button:active {
+
+    transform:
+        scale(0.99);
+
+}
+
+
+.transfer-button:disabled {
+
+    background:
+        #98a2b3;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+
+/* =====================================
+   STATUS
+   ===================================== */
+
+.status-box {
+
+    padding:
+        14px;
+
+    border-radius:
+        9px;
+
+    background:
+        #f2f4f7;
+
+    color:
+        #344054;
+
+}
+
+
+.status-box.active {
+
+    background:
+        #eff6ff;
+
+    color:
+        #1d4ed8;
+
+}
+
+
+.status-box.success {
+
+    background:
+        #ecfdf3;
+
+    color:
+        #067647;
+
+}
+
+
+.status-box.failed {
+
+    background:
+        #fef3f2;
+
+    color:
+        #b42318;
+
+}
+
+
+
+/* =====================================
+   PROGRESS
+   ===================================== */
+
+.progress-wrapper {
+
+    margin-top:
+        16px;
+
+}
+
+
+.progress-track {
+
+    width: 100%;
+
+    height: 16px;
+
+    background:
+        #e4e7ec;
+
+    border-radius:
+        20px;
+
+    overflow:
+        hidden;
+
+}
+
+
+.progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        #2563eb;
+
+    border-radius:
+        20px;
+
+    transition:
+        width 0.3s ease;
+
+}
+
+
+.progress-text {
+
+    margin-top:
+        8px;
+
+    font-size:
+        13px;
+
+    color:
+        #667085;
+
+}
+
+
+
+/* =====================================
+   SECURITY GRID
+   ===================================== */
+
+.security-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap:
+        10px;
+
+}
+
+
+.security-item {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #eaecf0;
+
+    border-radius:
+        8px;
+
+    font-size:
+        14px;
+
+}
+
+
+.security-item span {
+
+    color:
+        #667085;
+
+    font-weight:
+        600;
+
+}
+
+
+.security-item.active {
+
+    border-color:
+        #93c5fd;
+
+    background:
+        #eff6ff;
+
+}
+
+
+.security-item.active span {
+
+    color:
+        #2563eb;
+
+}
+
+
+.security-item.success {
+
+    border-color:
+        #a7f3d0;
+
+    background:
+        #ecfdf3;
+
+}
+
+
+.security-item.success span {
+
+    color:
+        #067647;
+
+}
+
+
+.security-item.failed {
+
+    border-color:
+        #fca5a5;
+
+    background:
+        #fef2f2;
+
+}
+
+
+.security-item.failed span {
+
+    color:
+        #b42318;
+
+}
+
+
+
+/* =====================================
+   LOG
+   ===================================== */
+
+.log-card {
+
+    overflow:
+        hidden;
+
+}
+
+
+#transfer-log {
+
+    min-height:
+        150px;
+
+    max-height:
+        400px;
+
+    overflow:
+        auto;
+
+    margin: 0;
+
+    padding:
+        16px;
+
+    border-radius:
+        8px;
+
+    background:
+        #101828;
+
+    color:
+        #d1e9ff;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.5;
+
+    white-space:
+        pre-wrap;
+
+    word-break:
+        break-word;
+
+}
+
+
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+
+    text-align:
+        center;
+
+    padding:
+        15px;
+
+    color:
+        #667085;
+
+    font-size:
+        13px;
+
+}
+
+
+footer span {
+
+    margin:
+        0 6px;
+
+}
+
+
+
+/* =====================================
+   MOBILE
+   ===================================== */
+
+@media (
+    max-width: 650px
+) {
+
+    .page {
+
+        width:
+            94%;
+
+        margin:
+            20px auto;
+
+    }
+
+
+    .header {
+
+        flex-direction:
+            column;
+
+        text-align:
+            center;
+
+    }
+
+
+    .header h1 {
+
+        font-size:
+            29px;
+
+    }
+
+
+    .security-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
