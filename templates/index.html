@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Secure File Transfer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            🔐
+        </div>
+
+        <div>
+
+            <h1>
+                Secure File Transfer
+            </h1>
+
+            <p>
+                Encrypted file transmission
+                with integrity verification
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- MAIN -->
+    <!-- ========================= -->
+
+    <main>
+
+
+        <!-- ========================= -->
+        <!-- LOGIN CARD -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🔑
+                </span>
+
+                <h2>
+                    Authentication
+                </h2>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- FILE CARD -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    📁
+                </span>
+
+                <h2>
+                    File Transfer
+                </h2>
+
+            </div>
+
+
+            <div class="file-area">
+
+                <label
+                    class="file-label"
+                    for="file"
+                >
+                    Select File
+                </label>
+
+
+                <input
+                    type="file"
+                    id="file"
+                >
+
+
+                <div
+                    class="selected-file"
+                    id="selected-file"
+                >
+                    No file selected
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="transfer-button"
+                class="transfer-button"
+                onclick="startTransfer()"
+            >
+
+                🔒
+                Transfer File
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- STATUS CARD -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    📊
+                </span>
+
+                <h2>
+                    Transfer Status
+                </h2>
+
+            </div>
+
+
+            <div
+                class="status-box"
+                id="status-box"
+            >
+
+                <strong>
+                    Status:
+                </strong>
+
+                <span id="status">
+                    Ready
+                </span>
+
+            </div>
+
+
+            <div class="progress-wrapper">
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-bar"
+                        id="progress-bar"
+                    ></div>
+
+                </div>
+
+
+                <div
+                    class="progress-text"
+                    id="progress-text"
+                >
+                    0%
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- SECURITY STATUS -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🛡️
+                </span>
+
+                <h2>
+                    Security Status
+                </h2>
+
+            </div>
+
+
+            <div class="security-grid">
+
+
+                <div
+                    class="security-item"
+                    id="security-auth"
+                >
+
+                    🔐 Authentication
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="security-item"
+                    id="security-rsa"
+                >
+
+                    🔑 RSA Key Exchange
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="security-item"
+                    id="security-aes"
+                >
+
+                    🔒 AES-256-GCM
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="security-item"
+                    id="security-crc"
+                >
+
+                    🛡️ CRC-32 Verification
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="security-item"
+                    id="security-retry"
+                >
+
+                    🔄 Retransmission
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="security-item"
+                    id="security-sha"
+                >
+
+                    #️⃣ SHA-256 Integrity
+
+                    <span>
+                        Waiting
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- TRANSFER LOG -->
+        <!-- ========================= -->
+
+        <section class="card log-card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    📜
+                </span>
+
+                <h2>
+                    Transfer Log
+                </h2>
+
+            </div>
+
+
+            <pre id="transfer-log">Ready.</pre>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        Secure File Transfer System
+
+        <span>•</span>
+
+        Computer Networks Mini-Project
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+
+/* =====================================
+   FILE SELECTION
+   ===================================== */
+
+const fileInput =
+    document.getElementById("file");
+
+
+fileInput.addEventListener(
+    "change",
+    function () {
+
+        const selectedFile =
+            document.getElementById(
+                "selected-file"
+            );
+
+
+        if (this.files.length === 0) {
+
+            selectedFile.textContent =
+                "No file selected";
+
+            return;
+        }
+
+
+        const file =
+            this.files[0];
+
+
+        const size =
+            formatFileSize(file.size);
+
+
+        selectedFile.textContent =
+            file.name +
+            "  •  " +
+            size;
+
+    }
+);
+
+
+
+/* =====================================
+   FILE SIZE
+   ===================================== */
+
+function formatFileSize(bytes) {
+
+    if (bytes < 1024) {
+
+        return bytes + " B";
+
+    }
+
+
+    if (bytes < 1024 * 1024) {
+
+        return (
+            (bytes / 1024).toFixed(2)
+            + " KB"
+        );
+
+    }
+
+
+    return (
+        (bytes / (1024 * 1024)).toFixed(2)
+        + " MB"
+    );
+
+}
+
+
+
+/* =====================================
+   SECURITY STATUS
+   ===================================== */
+
+function setSecurity(
+    id,
+    text,
+    state
+) {
+
+    const element =
+        document.getElementById(id);
+
+
+    const span =
+        element.querySelector("span");
+
+
+    span.textContent =
+        text;
+
+
+    element.classList.remove(
+        "active",
+        "success",
+        "failed"
+    );
+
+
+    if (state) {
+
+        element.classList.add(
+            state
+        );
+
+    }
+
+}
+
+
+
+/* =====================================
+   TRANSFER
+   ===================================== */
+
+async function startTransfer() {
+
+
+    const username =
+        document
+            .getElementById("username")
+            .value
+            .trim();
+
+
+    const password =
+        document
+            .getElementById("password")
+            .value;
+
+
+    const file =
+        document
+            .getElementById("file")
+            .files[0];
+
+
+    const status =
+        document
+            .getElementById("status");
+
+
+    const statusBox =
+        document
+            .getElementById("status-box");
+
+
+    const progressBar =
+        document
+            .getElementById("progress-bar");
+
+
+    const progressText =
+        document
+            .getElementById("progress-text");
+
+
+    const button =
+        document
+            .getElementById("transfer-button");
+
+
+    const log =
+        document
+            .getElementById("transfer-log");
+
+
+
+    /* -----------------------------
+       VALIDATION
+       ----------------------------- */
+
+    if (!username) {
+
+        alert(
+            "Please enter your username."
+        );
+
+        return;
+    }
+
+
+    if (!password) {
+
+        alert(
+            "Please enter your password."
+        );
+
+        return;
+    }
+
+
+    if (!file) {
+
+        alert(
+            "Please select a file."
+        );
+
+        return;
+    }
+
+
+
+    /* -----------------------------
+       RESET SECURITY STATUS
+       ----------------------------- */
+
+    setSecurity(
+        "security-auth",
+        "Starting...",
+        "active"
+    );
+
+    setSecurity(
+        "security-rsa",
+        "Waiting",
+        ""
+    );
+
+    setSecurity(
+        "security-aes",
+        "Waiting",
+        ""
+    );
+
+    setSecurity(
+        "security-crc",
+        "Waiting",
+        ""
+    );
+
+    setSecurity(
+        "security-retry",
+        "Waiting",
+        ""
+    );
+
+    setSecurity(
+        "security-sha",
+        "Waiting",
+        ""
+    );
+
+
+
+    /* -----------------------------
+       UI
+       ----------------------------- */
+
+    button.disabled = true;
+
+    button.textContent =
+        "🔄 Transferring...";
+
+
+    status.textContent =
+        "Uploading file...";
+
+
+    statusBox.className =
+        "status-box active";
+
+
+    progressBar.style.width =
+        "10%";
+
+
+    progressText.textContent =
+        "Preparing secure transfer...";
+
+
+    log.textContent =
+        "Starting secure file transfer...\n";
+
+
+
+    /* -----------------------------
+       FORM DATA
+       ----------------------------- */
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "username",
+        username
+    );
+
+
+    formData.append(
+        "password",
+        password
+    );
+
+
+    formData.append(
+        "file",
+        file
+    );
+
+
+
+    try {
+
+
+        /* -------------------------
+           SEND TO FLASK
+           ------------------------- */
+
+        progressBar.style.width =
+            "25%";
+
+
+        progressText.textContent =
+            "Sending file to server...";
+
+
+        const response =
+            await fetch(
+                "/transfer",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+
+        /* -------------------------
+           READ RESPONSE
+           ------------------------- */
+
+        const result =
+            await response.json();
+
+
+
+        /* -------------------------
+           DISPLAY LOG
+           ------------------------- */
+
+        if (result.output) {
+
+            log.textContent =
+                result.output;
+
+        }
+        else if (result.error) {
+
+            log.textContent =
+                result.error;
+
+        }
+
+
+
+        /* -------------------------
+           SUCCESS
+           ------------------------- */
+
+        if (
+            response.ok &&
+            result.success === true
+        ) {
+
+
+            status.textContent =
+                "✓ File transferred successfully.";
+
+
+            statusBox.className =
+                "status-box success";
+
+
+            progressBar.style.width =
+                "100%";
+
+
+            progressText.textContent =
+                "100% — Transfer complete";
+
+
+            button.textContent =
+                "✓ Transfer Complete";
+
+
+            setSecurity(
+                "security-auth",
+                "✓ Successful",
+                "success"
+            );
+
+
+            setSecurity(
+                "security-rsa",
+                "✓ Successful",
+                "success"
+            );
+
+
+            setSecurity(
+                "security-aes",
+                "✓ Successful",
+                "success"
+            );
+
+
+            setSecurity(
+                "security-crc",
+                "✓ Successful",
+                "success"
+            );
+
+
+            setSecurity(
+                "security-retry",
+                "✓ Successful",
+                "success"
+            );
+
+
+            setSecurity(
+                "security-sha",
+                "✓ Verified",
+                "success"
+            );
+
+
+            return;
+
+        }
+
+
+
+        /* -------------------------
+           FAILURE
+           ------------------------- */
+
+        status.textContent =
+            "✗ File transfer failed.";
+
+
+        statusBox.className =
+            "status-box failed";
+
+
+        progressBar.style.width =
+            "0%";
+
+
+        progressText.textContent =
+            "Transfer failed";
+
+
+        button.disabled = false;
+
+
+        button.textContent =
+            "🔒 Transfer File";
+
+
+        setSecurity(
+            "security-auth",
+            "✗ Failed",
+            "failed"
+        );
+
+
+    }
+
+
+    catch (error) {
+
+
+        status.textContent =
+            "✗ Connection error.";
+
+
+        statusBox.className =
+            "status-box failed";
+
+
+        progressBar.style.width =
+            "0%";
+
+
+        progressText.textContent =
+            "Transfer failed";
+
+
+        log.textContent =
+            error.toString();
+
+
+        button.disabled = false;
+
+
+        button.textContent =
+            "🔒 Transfer File";
+
+
+        setSecurity(
+            "security-auth",
+            "✗ Failed",
+            "failed"
+        );
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
